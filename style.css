@@ -1,0 +1,58 @@
+:root {
+    --navy: #002d5a;
+    --gold: #d4af37;
+    --royal-purple: #4b2e83;
+    --glass: rgba(255, 255, 255, 0.1);
+}
+
+body { font-family: 'Sarabun', sans-serif; margin: 0; color: white; overflow-x: hidden; }
+
+.hero-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -2; object-fit: cover; filter: brightness(0.6);
+}
+
+.glass-card {
+    background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px; padding: 40px; box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.auth-box { width: 350px; margin: 100px auto; text-align: center; }
+.logo-text { color: var(--gold); font-size: 2.5rem; letter-spacing: 3px; margin-bottom: 20px; }
+
+input, select, textarea {
+    width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: none; background: rgba(255,255,255,0.9); font-size: 1rem;
+}
+
+.btn-main { background: var(--navy); color: white; border: 1px solid var(--gold); padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; transition: 0.3s; }
+.btn-main:hover { background: var(--royal-purple); }
+
+/* Navbar */
+.navbar {
+    background: rgba(0, 45, 90, 0.9); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--gold);
+}
+.nav-links { display: flex; list-style: none; gap: 20px; cursor: pointer; }
+.nav-links li:hover { color: var(--gold); }
+
+/* Seat System */
+
+.seat-map { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 25px 0; }
+.seat { padding: 15px; background: white; color: black; border-radius: 5px; cursor: pointer; text-align: center; font-weight: bold; }
+.seat.occupied { background: #ff4d4d; color: white; cursor: not-allowed; }
+.seat.selected { background: var(--gold); color: white; box-shadow: 0 0 15px var(--gold); }
+
+/* Hero Banner */
+.hero-banner { height: 70vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+.hero-text h1 { font-size: 3.5rem; color: var(--gold); }
+
+/* Receipt */
+.receipt-box { background: white; color: black; padding: 40px; border-radius: 5px; max-width: 500px; margin: 50px auto; border-top: 20px solid var(--navy); }
+.receipt-header { text-align: center; border-bottom: 2px dashed #ccc; margin-bottom: 20px; }
+.barcode { font-size: 30px; letter-spacing: 5px; text-align: center; margin-top: 30px; }
+
+.avatar { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--gold); object-fit: cover; }
+.center { text-align: center; }
+.gold-text { color: var(--gold); }
+
+@media print { .no-print, .navbar { display: none; } body { background: white; } .receipt-box { margin: 0; box-shadow: none; } }

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapee Airline | ระบบจองตั๋วเครื่องบินระดับพรีเมียม</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="video-bg-container">
+        <img src="https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=1920&q=80" class="hero-bg">
+    </div>
+
+    <section id="auth-page" class="active">
+        <div class="glass-card auth-box">
+            <h1 class="logo-text">Rapee Airline</h1>
+            <div id="login-section">
+                <h2>ยินดีต้อนรับ</h2>
+                <input type="text" id="log-user" placeholder="ชื่อผู้ใช้">
+                <input type="password" id="log-pass" placeholder="รหัสผ่าน">
+                <button onclick="handleLogin()" class="btn-main">เข้าสู่ระบบ</button>
+                <p>ยังไม่มีบัญชี? <span class="link-gold" onclick="toggleAuth('reg')">สมัครสมาชิก</span></p>
+            </div>
+            <div id="reg-section" style="display:none;">
+                <h2>สมัครสมาชิกใหม่</h2>
+                <input type="text" id="reg-user" placeholder="ชื่อผู้ใช้ (ห้ามซ้ำ)">
+                <input type="email" id="reg-email" placeholder="อีเมล">
+                <input type="password" id="reg-pass" placeholder="รหัสผ่าน">
+                <button onclick="handleRegister()" class="btn-main">ยืนยันการสมัคร</button>
+                <p>มีบัญชีแล้ว? <span class="link-gold" onclick="toggleAuth('login')">ไปที่หน้าล็อกอิน</span></p>
+            </div>
+        </div>
+    </section>
+
+    <main id="main-content" style="display:none;">
+        <nav class="navbar">
+            <div class="nav-brand">RapeeSkyline ✈️</div>
+            <ul class="nav-links">
+                <li onclick="showPage('home-page')">หน้าหลัก</li>
+                <li onclick="showPage('booking-page')">จองตั๋ว</li>
+                <li onclick="showPage('profile-page')">โปรไฟล์</li>
+                <li onclick="showPage('setting-page')">ช่วยเหลือ</li>
+                <li onclick="logout()" class="logout-link">ออกจากระบบ</li>
+            </ul>
+        </nav>
+
+        <section id="home-page" class="sub-page">
+            <div class="hero-banner">
+                <div class="hero-text">
+                    <h1>สัมผัสประสบการณ์การบินเหนือระดับ</h1>
+                    <p>บริการระดับ First Class สู่จุดหมายปลายทางทั่วโลก</p>
+                    <button class="btn-gold-lg" onclick="showPage('booking-page')">เริ่มค้นหาเที่ยวบิน</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking-page" class="sub-page" style="display:none;">
+            <div class="container glass-card">
+                <button onclick="goBack()" class="btn-back">← ย้อนกลับ</button>
+                <h2 class="title-gold">จองเที่ยวบินของคุณ</h2>
+                <div class="search-grid">
+                    <select id="origin">
+                        <option value="">🛫 เลือกต้นทาง</option>
+                        <optgroup label="เอเชีย">
+                            <option>กรุงเทพฯ (BKK)</option><option>เชียงใหม่ (CNX)</option><option>โตเกียว (NRT)</option>
+                        </optgroup>
+                        <optgroup label="ยุโรป & อเมริกา">
+                            <option>ลอนดอน (LHR)</option><option>ปารีส (CDG)</option><option>นิวยอร์ก (JFK)</option>
+                        </optgroup>
+                    </select>
+                    <select id="destination">
+                        <option value="">🛬 เลือกปลายทาง</option>
+                        <option>มัลดีฟส์ (MLE)</option><option>สวิสเซอร์แลนด์ (ZRH)</option><option>โอซาก้า (KIX)</option><option>ภูเก็ต (HKT)</option>
+                    </select>
+                    <input type="date" id="flight-date">
+                    <select id="seat-class" onchange="updatePrice()">
+                        <option value="5500">Economy (฿5,500)</option>
+                        <option value="18500">Business (฿18,500)</option>
+                        <option value="42000">First Class (฿42,000)</option>
+                    </select>
+                </div>
+
+                <h3>แผนผังที่นั่ง (ขาว: ว่าง | แดง: เต็ม)</h3>
+                <div id="seat-map" class="seat-map"></div>
+
+                <div class="booking-footer">
+                    <p>ที่นั่ง: <span id="display-seat">-</span> | ราคาสุทธิ: <span id="display-price" class="gold-text">฿0</span></p>
+                    <button id="btn-pay" class="btn-main" onclick="showPage('payment-page')" disabled>ไปที่หน้าชำระเงิน</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="payment-page" class="sub-page" style="display:none;">
+            <div class="container glass-card">
+                <h2 class="title-gold">ช่องทางการชำระเงิน</h2>
+                <div class="payment-tabs">
+                    <button onclick="selectPayMethod('bank')">🏦 ธนาคาร</button>
+                    <button onclick="selectPayMethod('card')">💳 บัตรเครดิต</button>
+                    <button onclick="selectPayMethod('qr')">📱 QR Code</button>
+                </div>
+
+                <div id="pay-bank" class="pay-detail" style="display:none;">
+                    <h4>เลือกธนาคาร:</h4>
+                    <select id="bank-select">
+                        <option>ไทยพาณิชย์ (SCB)</option><option>กสิกรไทย (KBank)</option><option>กรุงไทย (KTB)</option>
+                    </select>
+                    <div class="account-info">
+                        <p>เลขบัญชี: <strong>5242647113</strong></p>
+                        <p>ชื่อบัญชี: <strong>นายรพีภัทร หงษ์วิชุลดา</strong></p>
+                    </div>
+                </div>
+
+                <div id="pay-card" class="pay-detail" style="display:none;">
+                    <input type="text" placeholder="หมายเลขบัตรเครดิต 16 หลัก">
+                    <div class="card-row">
+                        <input type="text" placeholder="ด/ป หมดอายุ">
+                        <input type="text" placeholder="CVV">
+                    </div>
+                </div>
+
+                <div id="pay-qr" class="pay-detail" style="display:none; text-align:center;">
+                    <img src="IMG_9373.jpg" class="qr-img">
+                </div>
+
+                <button class="btn-main" onclick="confirmPayment()">ยืนยันการชำระเงิน</button>
+            </div>
+        </section>
+
+        <section id="receipt-page" class="sub-page" style="display:none;">
+            <div class="receipt-box" id="print-area">
+                <div class="receipt-header">
+                    <h1>E-TICKET / RECEIPT</h1>
+                    <p>Rapee Airline</p>
+                </div>
+                <div class="receipt-body">
+                    <p><strong>ผู้โดยสาร:</strong> <span id="rec-name"></span></p>
+                    <p><strong>อีเมล:</strong> <span id="rec-email"></span></p>
+                    <hr>
+                    <p><strong>เที่ยวบิน:</strong> <span id="rec-route"></span></p>
+                    <p><strong>ที่นั่ง:</strong> <span id="rec-seat"></span></p>
+                    <p><strong>ราคาสุทธิ:</strong> <span id="rec-price"></span></p>
+                    <p><strong>สถานะ:</strong> ชำระเงินเรียบร้อยแล้ว</p>
+                </div>
+                <div class="barcode">|||||||||||||||||||||||||||||||||</div>
+            </div>
+            <div class="center no-print">
+                <button onclick="window.print()" class="btn-main">🖨️ ปริ้นใบเสร็จ</button>
+                <button onclick="showPage('home-page')" class="btn-gold-outline">กลับหน้าหลัก</button>
+            </div>
+        </section>
+
+        <section id="profile-page" class="sub-page" style="display:none;">
+            <div class="container glass-card text-center">
+                <div class="profile-header">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" id="user-img" class="avatar">
+                    <input type="file" id="img-input" hidden onchange="uploadImage(event)">
+                    <button onclick="document.getElementById('img-input').click()" class="btn-small">เปลี่ยนรูป</button>
+                </div>
+                <h2 id="prof-name">Username</h2>
+                <p id="prof-email">Email</p>
+                <hr>
+                <h3>ประวัติการจอง</h3>
+                <div id="booking-history" class="history-list">ยังไม่มีประวัติ</div>
+            </div>
+        </section>
+
+        <section id="setting-page" class="sub-page" style="display:none;">
+            <div class="container glass-card">
+                <h2 class="title-gold">ศูนย์ช่วยเหลือ</h2>
+                <p>📞 ติดต่อสอบถาม: 08-064-00360</p>
+                <p>📧 อีเมล: support@RapeeAirline.com</p>
+                <textarea placeholder="แจ้งเรื่องหรือปัญหาของคุณ..."></textarea>
+                <button class="btn-main">ส่งข้อความ</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
